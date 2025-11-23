@@ -22,7 +22,7 @@ export const App = () => {
           <h1>Product List View Demo</h1>
         </nav>
         <main>
-          <button onClick={() => { setIsProductFormVisible(true) }}>Add Product</button>
+          <button onClick={() => { setIsProductFormVisible(true) }} className={styles.addProduct}>Add Product</button>
           <ProductCardList />
           {isProductFormVisible && (
             <ProductForm
