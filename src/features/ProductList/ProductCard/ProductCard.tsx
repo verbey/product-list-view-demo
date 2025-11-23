@@ -1,16 +1,6 @@
 import styles from "./ProductCard.module.css";
+import type ProductCardProps from "../types/ProductCardProps";
 
-type ProductCardProps = {
-    id: number;
-    imageUrl: string;
-    name: string;
-    count: number;
-    size: {
-        width: number;
-        height: number;
-    };
-    weight: string;
-}
 
 function ProductCard(props: ProductCardProps) {
     return <div className={styles.productCardContainer}>
