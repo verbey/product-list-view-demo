@@ -1,3 +1,4 @@
+import { Link } from "react-router";
 import styles from "./ProductCard.module.css";
 import type Product from "../../../types/Product";
 import useHandleDelete from "./useHandleDelete";
@@ -17,8 +18,9 @@ function ProductCard(props: ProductCardProps) {
                     <p>Count: {props.count}</p>
                     <p>Size: {props.size.width} x {props.size.height}</p>
                     <p>Weight: {props.weight}</p>
-                    <button className={styles.deleteButton} onClick={() => { setShowConfirm(true) }}>Delete</button>
+                    <Link to={`/products/${String(props.id)}`} className={styles.detailLink}>View details</Link>
                 </div>
+                <button className={styles.deleteButton} onClick={() => { setShowConfirm(true) }}>Delete</button>
             </div>
             <ConfirmDeletionModal visible={showConfirm} onCancel={() => { setShowConfirm(false) }} onConfirm={() => { handleDelete(); setShowConfirm(false); }} />
         </>

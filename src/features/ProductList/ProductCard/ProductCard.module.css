@@ -5,6 +5,8 @@
     text-align: center;
     box-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
     background-color: #fff;
+    display: flex;
+    flex-direction: column;
 }
 
 .productImage {
@@ -18,7 +20,7 @@
     display: grid;
     gap: 8px;
     grid-template-columns: repeat(2, 1fr);
-    grid-template-rows: 1fr, repeat(2, 2rem);
+    grid-template-rows: 1fr, repeat(3, 2rem);
 }
 
 .productName {
