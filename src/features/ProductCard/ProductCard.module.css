@@ -1,0 +1,28 @@
+.productCardContainer {
+    border: 1px solid #000;
+    border-radius: 8px;
+    width: min(70%, 400px);
+    text-align: center;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.productImage {
+    width: 100%;
+    height: auto;
+    border-radius: 4px;
+    object-fit: cover;
+}
+
+.productDetails {
+    padding: 16px;
+    display: grid;
+    gap: 8px;
+    grid-template-columns: repeat(2, 1fr);
+    grid-template-rows: repeat(3, 1fr);
+}
+
+.productName {
+    grid-column: 1 / -1;
+    font-size: 1.5em;
+    font-weight: bold;
+}
