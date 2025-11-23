@@ -1,8 +1,8 @@
 import styles from "./ProductCard.module.css";
-import type ProductCardProps from "../types/ProductCardProps";
+import type Product from "../../../types/Product";
 
 
-function ProductCard(props: ProductCardProps) {
+function ProductCard(props: Product) {
     return <div className={styles.productCardContainer}>
         <img src={props.imageUrl} alt={props.name} width={props.size.width} height={props.size.height} className={styles.productImage} />
         <div className={styles.productDetails}>

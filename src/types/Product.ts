@@ -1,4 +1,4 @@
-type ProductCardProps = {
+type Product = {
     id: number;
     imageUrl: string;
     name: string;
@@ -10,4 +10,4 @@ type ProductCardProps = {
     weight: string;
 }
 
-export default ProductCardProps;
+export default Product;

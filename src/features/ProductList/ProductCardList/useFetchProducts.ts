@@ -1,24 +1,25 @@
-import type ProductCardProps from "../types/ProductCardProps";
-import { useEffect, useState } from "react";
+import { useEffect } from "react";
+import { useAppDispatch, useAppSelector } from "../../../app/hooks";
+import { selectSortedProducts } from "../../products/productsSelectors";
+import { fetchProducts } from "../../products/productsThunks";
 
 function useFetchProducts() {
-    const [products, setProducts] = useState<ProductCardProps[] | null>(null);
-    const [isLoading, setIsLoading] = useState<boolean>(true);
+    const dispatch = useAppDispatch();
+
+    const products = useAppSelector(selectSortedProducts);
+    const status = useAppSelector((state) => state.products.status);
+    const error = useAppSelector((state) => state.products.error);
 
     useEffect(() => {
-        fetch("http://localhost:3000/products")
-            .then((response) => response.json())
-            .then((data: ProductCardProps[] | null) => {
-                setProducts(data);
-                setIsLoading(false);
-            })
-            .catch((error: unknown) => {
-                console.error("Error fetching products:", error)
-                setIsLoading(false);
-            });
-    }, []);
+        if (status === "idle") {
+            void dispatch(fetchProducts());
+        }
+    }, [dispatch, status]);
 
-    return { products, isLoading };
+    const isLoading = status === "loading";
+    const isError = status === "failed";
+
+    return { products, isLoading, isError, error };
 }
 
 export default useFetchProducts;
