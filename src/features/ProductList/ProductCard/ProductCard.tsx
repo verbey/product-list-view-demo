@@ -10,7 +10,7 @@ function ProductCard(props: Product) {
             <p>Count: {props.count}</p>
             <p>Size: {props.size.width} x {props.size.height}</p>
             <p>Weight: {props.weight}</p>
-            <button>Delete</button>
+            <button className={styles.deleteButton}>Delete</button>
         </div>
     </div>;
 }
