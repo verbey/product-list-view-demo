@@ -2,7 +2,7 @@ import { createSlice, createEntityAdapter } from '@reduxjs/toolkit';
 import type { PayloadAction } from '@reduxjs/toolkit';
 import type Product from '../../types/Product';
 import type ProductsFilter from '../../types/ProductFilter';
-import { fetchProducts, fetchProductById, deleteProduct } from './productsThunks';
+import { fetchProducts, fetchProductById, createProduct, deleteProduct } from './productsThunks';
 
 export const productsAdapter = createEntityAdapter<Product>({
     sortComparer: false,
@@ -37,6 +37,17 @@ export const productsSlice = createSlice({
             })
             .addCase(fetchProductById.fulfilled, (state, action) => {
                 productsAdapter.upsertOne(state, action.payload);
+            })
+            .addCase(createProduct.pending, (state) => {
+                state.status = 'loading';
+            })
+            .addCase(createProduct.fulfilled, (state, action) => {
+                state.status = 'succeeded';
+                productsAdapter.addOne(state, action.payload);
+            })
+            .addCase(createProduct.rejected, (state, action) => {
+                state.status = 'failed';
+                state.error = action.error.message ?? null;
             })
             .addCase(deleteProduct.pending, (state) => {
                 state.status = 'loading';

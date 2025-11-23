@@ -19,6 +19,22 @@ export const fetchProductById = createAsyncThunk(
     }
 );
 
+export const createProduct = createAsyncThunk(
+    'products/create',
+    async (product: Product) => {
+        const res = await fetch('http://localhost:3000/products', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+            },
+            body: JSON.stringify(product),
+        });
+
+        if (!res.ok) throw new Error('Network error');
+        return (await res.json()) as Product;
+    }
+);
+
 export const deleteProduct = createAsyncThunk(
     'products/delete',
     async (id: number) => {

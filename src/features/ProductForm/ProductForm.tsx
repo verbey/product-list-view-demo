@@ -6,7 +6,7 @@ import type Product from '../../types/Product';
 type ProductFormProps = {
     initialProduct?: Product;
     onClose?: () => void;
-    onConfirm?: () => void;
+    onConfirm?: (product: Product) => void;
 };
 
 function ProductForm(props: ProductFormProps) {
@@ -28,9 +28,21 @@ function ProductForm(props: ProductFormProps) {
     };
 
     const handleConfirm = () => {
-        if (validate()) {
-            props.onConfirm?.();
-        }
+        if (!validate()) return;
+
+        const product: Product = {
+            id: Number(form.id),
+            imageUrl: form.imageUrl.trim(),
+            name: form.name.trim(),
+            count: Number(form.count),
+            size: {
+                width: Number(form.sizeWidth),
+                height: Number(form.sizeHeight),
+            },
+            weight: form.weight.trim(),
+        };
+
+        props.onConfirm?.(product);
     };
 
     return (
