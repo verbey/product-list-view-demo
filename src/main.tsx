@@ -4,6 +4,20 @@ import { Provider } from "react-redux"
 import { App } from "./App"
 import { store } from "./app/store"
 import "./index.css"
+import { createBrowserRouter } from "react-router";
+import { RouterProvider } from "react-router/dom";
+import ProductDetailView from "./features/ProductDetailView/ProductDetailView";
+
+const router = createBrowserRouter([
+  {
+    path: "/",
+    element: <App />,
+  },
+  {
+    path: "/products/*",
+    element: <ProductDetailView />,
+  }
+]);
 
 const container = document.getElementById("root")
 
@@ -13,7 +27,7 @@ if (container) {
   root.render(
     <StrictMode>
       <Provider store={store}>
-        <App />
+        <RouterProvider router={router} />
       </Provider>
     </StrictMode>,
   )
