@@ -18,3 +18,14 @@ export const fetchProductById = createAsyncThunk(
         return (await res.json()) as Product;
     }
 );
+
+export const deleteProduct = createAsyncThunk(
+    'products/delete',
+    async (id: number) => {
+        const res = await fetch(`http://localhost:3000/products/${String(id)}`, {
+            method: 'DELETE',
+        });
+        if (!res.ok) throw new Error('Network error');
+        return id;
+    }
+);
